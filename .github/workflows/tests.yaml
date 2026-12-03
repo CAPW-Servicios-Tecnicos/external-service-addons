@@ -30,7 +30,7 @@ jobs:
       get_modules: ${{ steps.get_modules.outputs.modules }}
     services:
       db:
-        image: postgres:14-alpine
+        image: postgres:16-alpine
         env:
           POSTGRES_DB: postgres
           POSTGRES_USER: odoo
@@ -76,7 +76,6 @@ jobs:
         with:
           repository: indexa-git/l10n-dominicana
           path: l10n-dominicana
-          # TODO change this to ${{ env.GITHUB_BASE_REF_SLUG || env.GITHUB_REF_SLUG }}
           ref: '${{ env.GITHUB_BASE_REF_SLUG || env.GITHUB_REF_SLUG }}'
 
       - name: Select Odoo modules to install

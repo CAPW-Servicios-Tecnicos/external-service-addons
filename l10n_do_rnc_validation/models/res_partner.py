@@ -15,20 +15,7 @@ except (ImportError, IOError) as err:
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
-
-    @api.model
-    def name_search(self, name, args=None, operator="ilike", limit=100):
-        res = super(ResPartner, self).name_search(
-            name, args=args, operator=operator, limit=100
-        )
-        if not res and name:
-            if len(name) in (9, 11):
-                partners = self.search([("vat", "=", name)])
-            else:
-                partners = self.search([("vat", "ilike", name)])
-            if partners:
-                res = partners.name_get()
-        return res
+    _rec_names_search = ['name', 'vat']
 
     @api.model
     def get_contact_data(self, vat):
@@ -196,15 +183,15 @@ class ResPartner(models.Model):
 
     @api.model
     def name_create(self, name):
-        if self._context.get("install_mode", False):
+        if self.env.context.get("install_mode", False):
             return super(ResPartner, self).name_create(name)
         if self._rec_name:
             if name.isdigit():
                 partner = self.search([("vat", "=", name)])
                 if partner:
-                    return partner.name_get()[0]
+                    return partner[:1].id, partner[:1].display_name
                 else:
                     new_partner = self.create({"vat": name})
-                    return new_partner.name_get()[0]
+                    return new_partner.id, new_partner.display_name
             else:
                 return super(ResPartner, self).name_create(name)
