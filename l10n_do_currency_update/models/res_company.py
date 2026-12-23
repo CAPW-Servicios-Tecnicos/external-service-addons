@@ -62,9 +62,9 @@ class ResCompany(models.Model):
     )
 
     def get_currency_rates(self, params, token):
-        api_url = self.env["ir.config_parameter"].sudo().get_param("indexa.api.url")
+        api_url = self.env["ir.config_parameter"].sudo().get_str("indexa.api.url")
         token_name = (
-            self.env["ir.config_parameter"].sudo().get_param("indexa.api.token.name")
+            self.env["ir.config_parameter"].sudo().get_str("indexa.api.token.name")
         )
 
         try:
@@ -90,7 +90,7 @@ class ResCompany(models.Model):
                 }
 
                 token = (
-                    self.env["ir.config_parameter"].sudo().get_param("indexa.api.token")
+                    self.env["ir.config_parameter"].sudo().get_str("indexa.api.token")
                 )
                 rates_dict = self.get_currency_rates(params, token)
 

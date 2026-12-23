@@ -53,12 +53,12 @@ class ResPartner(models.Model):
                 api_url = (
                     self.env["ir.config_parameter"]
                     .sudo()
-                    .get_param("rnc.indexa.api.url")
+                    .get_str("rnc.indexa.api.url")
                 )
                 token = (
                     self.env["ir.config_parameter"]
                     .sudo()
-                    .get_param("rnc.indexa.api.token")
+                    .get_str("rnc.indexa.api.token")
                 )
                 response = requests.get(
                     api_url, {"rnc": vat}, headers={"x-access-token": token}
@@ -166,9 +166,6 @@ class ResPartner(models.Model):
                 new_vals["vat"] = result.get("vat")
                 new_vals["ref"] = result.get("ref")
                 new_vals["is_company"] = result.get("is_company", False)
-                new_vals["company_type"] = (
-                    "company" if new_vals["is_company"] else "person"
-                )
                 if not vals.get("phone"):
                     new_vals["phone"] = result.get("phone")
                 if not vals.get("street"):
@@ -177,9 +174,17 @@ class ResPartner(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        validated_vals = []
         for vals in vals_list:
-            vals.update(self._get_updated_vals(vals))
-        return super(ResPartner, self).create(vals_list)
+            new_vals = self._get_updated_vals(vals)
+            vals.update(new_vals)
+            validated_vals.append(new_vals)
+        partners = super(ResPartner, self).create(vals_list)
+        # Odoo recomputes is_company from the VAT on create, keep the validated value
+        for partner, new_vals in zip(partners, validated_vals):
+            if "is_company" in new_vals:
+                partner.is_company = new_vals["is_company"]
+        return partners
 
     @api.model
     def name_create(self, name):

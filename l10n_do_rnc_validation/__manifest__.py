@@ -1,6 +1,6 @@
 {
     "name": "Dominican Tax ID Validation",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Validate RNC/Cédula from external service",
     "category": "Extra Tools",
     "author": "Guavana," "Indexa," "Iterativo",

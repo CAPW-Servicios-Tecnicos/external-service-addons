@@ -1,6 +1,6 @@
 {
     "name": "Dominican NCF Validation",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Validate NCF from external service",
     "category": "Extra Tools",
     "license": "LGPL-3",

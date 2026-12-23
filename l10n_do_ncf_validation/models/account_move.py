@@ -34,7 +34,7 @@ class AccountMove(models.Model):
                 _("NCF %s has a invalid format. Please fix it and try again." % ncf)
             )
 
-        get_param = self.env["ir.config_parameter"].sudo().get_param
+        get_str = self.env["ir.config_parameter"].sudo().get_str
         payload = {"ncf": ncf, "rnc": rnc}
 
         if self.is_ecf_invoice and self.company_id.validate_ecf:
@@ -62,9 +62,9 @@ class AccountMove(models.Model):
 
         try:
             response = requests.get(
-                get_param("ncf.api.url"),
+                get_str("ncf.api.url"),
                 payload,
-                headers={"x-access-token": get_param("ncf.api.token")},
+                headers={"x-access-token": get_str("ncf.api.token")},
             )
         except requests.exceptions.ConnectionError:
             raise ValidationError(
