@@ -164,12 +164,15 @@ class ResPartner(models.Model):
                 if "name" in result:
                     new_vals["name"] = result.get("name")
                 new_vals["vat"] = result.get("vat")
-                new_vals["ref"] = result.get("ref")
-                new_vals["is_company"] = result.get("is_company", False)
-                if not vals.get("phone"):
-                    new_vals["phone"] = result.get("phone")
-                if not vals.get("street"):
-                    new_vals["street"] = result.get("street")
+                # Without an answer of the service the typed values are kept
+                if result.get("ref"):
+                    new_vals["ref"] = result["ref"]
+                if "is_company" in result:
+                    new_vals["is_company"] = result["is_company"]
+                if result.get("phone") and not vals.get("phone"):
+                    new_vals["phone"] = result["phone"]
+                if result.get("street") and not vals.get("street"):
+                    new_vals["street"] = result["street"]
         return new_vals
 
     @api.model_create_multi

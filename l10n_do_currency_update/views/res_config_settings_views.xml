@@ -34,7 +34,7 @@
                                    class="col-md-3 o_light_label"/>
                             <field name="l10n_do_currency_next_execution_date"/>
                             <button name="l10n_do_update_currency_rates" type="object" class="btn-link">
-                                <i title="Update now" class="fa fa-fw fa-refresh"></i>
+                                <i title="Update now" class="oi oi-fw" data-icon="refresh"></i>
                             </button>
                         </div>
                         <div class="row">
